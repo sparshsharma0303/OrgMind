@@ -59,3 +59,50 @@ def query_single_doc(args):
     )
     response = engine.query(query)
     return doc_name, str(response), getattr(response, "source_nodes", [])
+
+
+_retrieval_index = None
+
+
+def _load_retrieval_index():
+    global _retrieval_index
+    if _retrieval_index is None:
+        persist_dir = STORAGE_DIR / "aiesec"
+        Settings.embed_model = HuggingFaceEmbedding(model_name=EMBEDDING_MODEL)
+        vector_store = FaissVectorStore.from_persist_dir(str(persist_dir))
+        storage_context = StorageContext.from_defaults(
+            vector_store=vector_store,
+            persist_dir=str(persist_dir),
+        )
+        _retrieval_index = load_index_from_storage(
+            storage_context=storage_context
+        )
+        logging.info("AIESEC retrieval index loaded from: %s", persist_dir)
+    return _retrieval_index
+
+
+def retrieve(question, top_k=6):
+    try:
+        index = _load_retrieval_index()
+        nodes = index.as_retriever(similarity_top_k=top_k).retrieve(question)
+
+        results = []
+        for node in nodes:
+            text = node.node.get_content()
+            metadata = node.node.metadata
+            results.append({
+                "text": text,
+                "doc_name": metadata.get("doc_name"),
+                "page": metadata.get("page"),
+                "score": node.score,
+            })
+
+        logging.info(
+            "Retrieved %d chunks for question (top_k=%d)",
+            len(results),
+            top_k,
+        )
+        return results
+    except Exception as exc:
+        logging.error("Failed to retrieve from the AIESEC index: %s", exc)
+        raise OrgMindException(str(exc), sys)
