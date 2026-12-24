@@ -1,8 +1,8 @@
 import streamlit as st
-import os
-from pathlib import Path
 from dotenv import load_dotenv
 load_dotenv()
+
+from src.config import DOCS_DIR, STORAGE_DIR
 
 st.set_page_config(
     page_title="OrgMind",
@@ -108,11 +108,10 @@ if "query_count" not in st.session_state:
 # ── load indexes once ────────────────────────────────────────────────────────
 @st.cache_resource(show_spinner=False)
 def get_indexes():
-    from query import load_indexes
+    from src.retrieval.retriever import load_indexes
     return load_indexes()
 
-storage = Path("storage")
-doc_folders = [f.name for f in storage.iterdir() if f.is_dir()] if storage.exists() else []
+doc_folders = [f.name for f in STORAGE_DIR.iterdir() if f.is_dir()] if STORAGE_DIR.exists() else []
 
 if doc_folders and st.session_state.indexes is None:
     with st.spinner("Loading indexes..."):
@@ -162,14 +161,14 @@ with st.sidebar:
     if uploaded_files:
         if st.button("Index Documents", use_container_width=True, type="primary"):
             with st.spinner("Indexing..."):
-                os.makedirs("docs", exist_ok=True)
+                DOCS_DIR.mkdir(parents=True, exist_ok=True)
                 file_paths = []
                 for f in uploaded_files:
-                    path = f"docs/{f.name}"
+                    path = DOCS_DIR / f.name
                     with open(path, "wb") as out:
                         out.write(f.getbuffer())
-                    file_paths.append(path)
-                from ingest import index_document
+                    file_paths.append(str(path))
+                from src.ingestion.indexer import index_document
                 index_document(file_paths)
                 st.cache_resource.clear()
                 st.success(f"Indexed {len(file_paths)} document(s)")
@@ -209,7 +208,7 @@ if prompt := st.chat_input("Ask a question about your documents..."):
         # assistant response
         with st.chat_message("assistant"):
             with st.spinner("Searching documents..."):
-                from query import ask
+                from src.pipeline import ask
                 stream, route, st.session_state.chat_history = ask(
                     prompt,
                     st.session_state.chat_history,
