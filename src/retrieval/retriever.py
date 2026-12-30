@@ -95,6 +95,7 @@ def retrieve(question, top_k=6):
                 "text": text,
                 "doc_name": metadata.get("doc_name"),
                 "page": metadata.get("page"),
+                "heading": metadata.get("heading", "") or "",
                 "score": node.score,
             })
 

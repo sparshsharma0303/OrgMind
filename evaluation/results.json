@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-12-30T08:00:35+00:00",
+    "description": "Baseline: FAISS only",
+    "git_commit": "4fc69b9",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.5614035087719298,
+      "hit_at_5": 0.8245614035087719,
+      "mrr": 0.6716374269005848,
+      "avg_time": 0.05972330000051379,
+      "p95_time": 0.06806510000023991,
+      "missed_ids": [
+        8,
+        20,
+        25,
+        26,
+        27,
+        40,
+        44,
+        46,
+        47,
+        56
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T10:29:15+00:00",
+    "description": "Added reranker",
+    "git_commit": "4fc69b9",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.6491228070175439,
+      "hit_at_5": 0.8771929824561403,
+      "mrr": 0.7476608187134502,
+      "avg_time": 1.8815121859645985,
+      "p95_time": 2.2003931000072043,
+      "missed_ids": [
+        9,
+        15,
+        27,
+        40,
+        44,
+        46,
+        47
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T11:27:19+00:00",
+    "description": "Added reranker",
+    "git_commit": "4fc69b9",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.6491228070175439,
+      "hit_at_5": 0.8771929824561403,
+      "mrr": 0.7476608187134502,
+      "avg_time": 1.8974149456143525,
+      "p95_time": 2.0508915999962483,
+      "missed_ids": [
+        9,
+        15,
+        27,
+        40,
+        44,
+        46,
+        47
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T11:44:10+00:00",
+    "description": "Baseline after reindex",
+    "git_commit": "4fc69b9",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.5614035087719298,
+      "hit_at_5": 0.8245614035087719,
+      "mrr": 0.6716374269005848,
+      "avg_time": 0.06731718771972514,
+      "p95_time": 0.09633900001063012,
+      "missed_ids": [
+        8,
+        20,
+        25,
+        26,
+        27,
+        40,
+        44,
+        46,
+        47,
+        56
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T11:47:15+00:00",
+    "description": "Reranker with doc name and heading",
+    "git_commit": "4fc69b9",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7017543859649122,
+      "hit_at_5": 0.8947368421052632,
+      "mrr": 0.7812865497076023,
+      "avg_time": 1.9511899456127522,
+      "p95_time": 2.1794706000073347,
+      "missed_ids": [
+        15,
+        27,
+        40,
+        44,
+        46,
+        47
+      ],
+      "num_questions": 57
+    }
+  }
+]

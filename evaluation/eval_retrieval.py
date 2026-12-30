@@ -60,7 +60,6 @@ def _get_index_references():
 
     return document_names, references
 
-
 def _validate_dataset():
     dataset = _load_json(DATASET_PATH)
     if not isinstance(dataset, list):
@@ -139,7 +138,7 @@ def _validate_dataset():
     return dataset
 
 
-def evaluate(retrieve_fn, top_k=5):
+def evaluate(retrieve_fn, top_k=10):
     dataset = _validate_dataset()
 
     # Warm the retriever and embedding/reranker caches before timing.
@@ -337,7 +336,7 @@ def main():
             retrieve_fn = retrieve
 
         description = args.description or args.retriever
-        metrics = evaluate(retrieve_fn, top_k=5)
+        metrics = evaluate(retrieve_fn, top_k=10)
         save_result(metrics, description)
     except Exception as exc:
         print(f"Evaluation failed: {exc}", file=sys.stderr)

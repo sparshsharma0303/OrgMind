@@ -1,4 +1,5 @@
 import sys
+import re
 
 from sentence_transformers import CrossEncoder
 
@@ -24,7 +25,16 @@ def rerank(question, chunks, top_k=5):
             return []
 
         model = _get_reranker_model()
-        pairs = [(question, chunk["text"]) for chunk in chunks]
+        pairs = []
+        for chunk in chunks:
+            doc_name = chunk.get("doc_name", "") or ""
+            doc_name = re.sub(r"^[A-Za-z]_", "", doc_name, count=1)
+            heading = chunk.get("heading", "") or ""
+            context_parts = [doc_name]
+            if heading:
+                context_parts.append(heading)
+            context_parts.append(chunk["text"])
+            pairs.append((question, "\n".join(context_parts)))
         scores = model.predict(pairs)
 
         reranked = []

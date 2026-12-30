@@ -1,0 +1,394 @@
+[
+{
+    "id":1,
+    "type":"specific",
+    "question":"What is the hex code of the AIESEC logo?",
+    "expected":[{"doc_name":"A_Brand Standardization (Brand and IM)","page":3}],
+    "evidence":"The hex code for the AIESEC logo is #037ef3"
+},
+{
+    "id":2,
+    "type":"specific",
+    "question":"Can a Local Committee run its own Instagram page?",
+    "expected":[{"doc_name":"A_Brand Standardization (Brand and IM)","page":6}],
+    "evidence":"No other Entity is allowed to have their own separate Instagram Page for any Purpose except Internal Communication."
+},
+{
+    "id":3,
+    "type":"broad",
+    "question":"What principles apply to handling personal data?",
+    "expected":[{"doc_name":"A_Brand Standardization (Brand and IM)","page":15}],
+    "evidence":"processed lawfully, fairly and in a transparent manner in relation to the data subject"
+},
+{
+    "id":4,
+    "type":"specific",
+    "question":"Under which Act is AIESEC registered in India?",
+    "expected":[{"doc_name":"B_Code of Ethics (Legal and Governance)","page":6}],
+    "evidence":"AIESEC is registered in India as a society under the Societies Registration Act XX1 of 1860"
+},
+{
+    "id":5,
+    "type":"specific",
+    "question":"Who sits on the Ethics Sub Committee?",
+    "expected":[{"doc_name":"B_Code of Ethics (Legal and Governance)","page":6}],
+    "evidence":"The Committee shall comprise of the MCP, MC ESC Responsible, the ESC Chair and ESC Members."
+},
+{
+    "id":6,
+    "type":"broad",
+    "question":"What kinds of organisations will AIESEC refuse to work with?",
+    "expected":[{"doc_name":"B_Code of Ethics (Legal and Governance)","page":2}],
+    "evidence":"We shall not partner with organizations that directly promote war or violence."
+},
+{
+    "id":7,
+    "type":"specific",
+    "question":"How many endorsement letters does an MCP candidate need?",
+    "expected":[{"doc_name":"C_Election and Selection Procedure (AIESEC India)","page":2}],
+    "evidence":"three (3) endorsement letters from member Local Committees (LCs) of AIESEC in India and one (1) external endorsement letter"
+},
+{
+    "id":8,
+    "type":"specific",
+    "question":"How many terms in a row can someone be MCP?",
+    "expected":[{"doc_name":"C_Election and Selection Procedure (AIESEC India)","page":4}],
+    "evidence":"The MCP cannot hold the same post continuously for more than two terms."
+},
+{
+    "id":9,
+    "type":"broad",
+    "question":"What does the chairperson do during a local elections meeting?",
+    "expected":[{"doc_name":"C_Election and Selection Procedure (AIESEC India)","page":6}],
+    "evidence":"Facilitate the entire forum of AEM along with the Entity Head current"
+},
+{
+    "id":10,
+    "type":"broad",
+    "question":"How do vNLM and NLM legislative meetings work?",
+    "expected":[{"doc_name":"D_Legislative Procedures","page":2}],
+    "evidence":"A vNLM (Virtual National Legislation Meeting) is a forum which is organized/called for virtually."
+},
+{
+    "id":11,
+    "type":"specific",
+    "question":"What happens if an entity misses the roll call?",
+    "expected":[{"doc_name":"D_Legislative Procedures","page":4}],
+    "evidence":"Any entity that misses the Roll Call will be marked absent for the forum"},
+{
+    "id":12,
+    "type":"specific",
+    "question":"What majority is needed to pass a no confidence motion against the chair?",
+    "expected":[{"doc_name":"D_Legislative Procedures","page":11}],
+    "evidence":"In case the motion passes by 2/3rd majority"},
+
+{
+    "id":13,
+    "type":"specific",
+    "question":"What are the membership criteria?",
+    "expected":[{"doc_name":"E_HR Policy","page":2}],
+    "evidence":"will be called a ‘Member’ of AIESEC in India"},
+{
+    "id":14,
+    "type":"specific",
+    "question":"How long does a probation period last?",
+    "expected":[{"doc_name":"E_HR Policy","page":4}],
+    "evidence":"The probation shall last over a period of 3-7 days"},
+{
+    "id":15,
+    "type":"specific",
+    "question":"Who is eligible to become an alumnus?",
+    "expected":[{"doc_name":"E_HR Policy","page":6}],
+    "evidence":"At Least 1 year of AIESEC Experience in the entity"},
+{
+    "id":16,
+    "type":"specific",
+    "question":"Who must be the Presiding Officer of the Internal Committee?",
+    "expected":[{"doc_name":"Q_Anti Sexual Harassment Policy","page":4}],
+    "evidence":"A senior level woman Employee shall be appointed as Presiding Officer of the IC"},
+{
+    "id":17,
+    "type":"specific",
+    "question":"What is the maximum term of the Internal Committee?",
+    "expected":[{"doc_name":"Q_Anti Sexual Harassment Policy","page":4}],
+    "evidence":"The term for the IC is a maximum of 3 years."},
+{
+    "id":18,
+    "type":"broad",
+    "question":"How does conciliation work before a harassment inquiry?",
+    "expected":[{"doc_name":"Q_Anti Sexual Harassment Policy","page":6}],
+    "evidence":"take steps to settle the matter between the Complainant and the Respondent through conciliation"},
+{
+    "id": 19,
+    "question": "By when does the India MC need to appoint an external POSH member?",
+    "type": "specific",
+    "expected": [{"doc_name": "F_Limited Period Motions and Mandates", "page": 2}],
+    "evidence": "AIESEC in India MC to appoint an external POSH member by MNC NLM 2026"
+},
+{
+    "id": 20,
+    "question": "When is the deadline for appointing the external Ethics Counsellor?",
+    "type": "specific",
+    "expected": [{"doc_name": "F_Limited Period Motions and Mandates", "page": 2}],
+    "evidence": "AIESEC in India MC to appoint an external Ethics Counsellor by MNC NLM 2026"
+},
+{
+    "id": 21,
+    "question": "How does the temporary debt exemption for M.A.H.E. work, including its voting rights and the refund schedule?",
+    "type": "broad",
+    "expected": [{"doc_name": "F_Limited Period Motions and Mandates", "page": 2}],
+    "evidence": "The adjustment breakdown will be as follows: Q2 2025 – 30%, Q3 2025 – 30%, and Q4 2025 – 40%. Hence, EiD Status of AIESEC in M.A.H.E will not affect their entity voting rights only until their refund is completely processed."
+},
+{
+    "id": 22,
+    "question": "What's the latest date our LC can hold its AGM?",
+    "type": "specific",
+    "expected": [{"doc_name": "G_Entity Membership", "page": 4}],
+    "evidence": "AGM to be done on or before the 10th February."
+},
+{
+    "id": 23,
+    "question": "How long can an entity stay in debt before it is automatically disbanded?",
+    "type": "specific",
+    "expected": [{"doc_name": "G_Entity Membership", "page": 6}],
+    "evidence": "An EiD can exist for a maximum of 3 years. Post which they are to be automatically disbanded."
+},
+{
+    "id": 24,
+    "question": "What does the MSC check when reviewing an entity's membership?",
+    "type": "broad",
+    "expected": [{"doc_name": "G_Entity Membership", "page": 2}],
+    "evidence": "Proof of fulﬁlment of Exchange Criteria 1.1.2. Proof of fulﬁlment of Reserve Criteria 1.1.3. Proof of MC-LC Dues and LC-LC Dues 1.1.4. Proof of Mandate Fines 1.1.5. Proof of TM & F Audits 1.1.6. ICB/ECB Cases Track Record 1.1.7. Debt Repayment Plan (if applicable) 1.1.8. Entity Development Plan (if applicable)"
+},
+{
+    "id": 25,
+    "question": "How far in advance do we need permission before contacting a government organization about a partnership?",
+    "type": "specific",
+    "expected": [{"doc_name": "H_Partnership Principles and MC List", "page": 2}],
+    "evidence": "AIESEC in India afﬁliated Local Chapters must take prior permissions through mode of e-mail from the Member Committee Vice President Business Development before initiating contact with governmental organizations for partnerships at least 7 days prior to approaching the governmental organisation."
+},
+{
+    "id": 26,
+    "question": "What's the minimum price we can charge for a national conference partner slot?",
+    "type": "specific",
+    "expected": [{"doc_name": "H_Partnership Principles and MC List", "page": 3}],
+    "evidence": "The selling value of the slot CANNOT be less than ₹ 50,000 /slot."
+},
+{
+    "id": 27,
+    "question": "What paperwork and follow-up do we need for an external partnership, whether or not money changes hands?",
+    "type": "broad",
+    "expected": [{"doc_name": "H_Partnership Principles and MC List", "page": 3}],
+    "evidence": "For all collaborations that have exchange of money or in-kind partnership which would have otherwise costed money must have a contract between the two parties. 3.2. All collaborations with an external party not falling under the criteria of 3.1, require a Memorandum of Understanding 3.3. Before the delivery, the account manager should conduct an expectation setting call 3.4. After the delivery of a partner, the account manager must have a closing meeting and send a NPS form"
+},
+{
+    "id": 28,
+    "question": "Once OPSc approves a grey-market university contract, how long do we have to sign it?",
+    "type": "specific",
+    "expected": [{"doc_name": "I_Product Policies Sub-Document _ OPSC", "page": 7}],
+    "evidence": "The respective entity needs to sign the contract within the next 2 weeks after getting approval from OPSc."
+},
+{
+    "id": 29,
+    "question": "How soon must we inform OPSc and MCVP OD if a product VP leaves the organization?",
+    "type": "specific",
+    "expected": [{"doc_name": "I_Product Policies Sub-Document _ OPSC", "page": 8}],
+    "evidence": "If a product VP exits the organisation under any circumstance, the entity should report the same to the MCVP OD and OPSC within a week."
+},
+{
+    "id": 30,
+    "question": "How can we make sure a new EwA initiative is sufficiently different from an existing global program?",
+    "type": "broad",
+    "expected": [{"doc_name": "I_Product Policies Sub-Document _ OPSC", "page": 11}],
+    "evidence": "For an EwA initiative to be considered different from the global programs, it must comply with: 6.2.14.1.1. Having a different Business Model 6.2.14.1.2. Proposing different key activities 6.2.14.1.3. Using different brand elements 6.2.14.1.4. Having a different agenda"
+},
+{
+    "id": 31,
+    "question": "What's the maximum daily delegation fee for a national or regional conference?",
+    "type": "specific",
+    "expected": [{"doc_name": "J_National_Regional Meetings & Conferences", "page": 2}],
+    "evidence": "The delegation fees shall not exceed ₹ 1,500 (per day, per delegate) for any conferences, irrespective of the delegation size."
+},
+{
+    "id": 32,
+    "question": "How many delegates can we accommodate in one room at a conference under the usual room-sharing rules?",
+    "type": "specific",
+    "expected": [{"doc_name": "J_National_Regional Meetings & Conferences", "page": 5}],
+    "evidence": "There must be a maximum of 5 people accommodated in one room."
+},
+{
+    "id": 33,
+    "question": "What should our LC aim to achieve through the summer and winter local conferences, and when should we schedule them?",
+    "type": "broad",
+    "expected": [{"doc_name": "J_National_Regional Meetings & Conferences", "page": 18}],
+    "evidence": "SLC is to equip the membership of a Local Committee with the knowledge and direction required for the upcoming summer cycle and to complete the LEC of the membership.It is highly recommended that SLC be hosted between February and mid-March."
+},
+{
+    "id": 34,
+    "question": "How far in advance does the Legislation Sub-Committee have to release the Motion Booklet before an NLM or vNLM?",
+    "type": "specific",
+    "expected": [{"doc_name": "K_Roles and Responsibilities", "page": 2}],
+    "evidence": "1.3.1.2 To release the Motion Booklet at least 72 hours before the NLM or VNLM"
+},
+{
+    "id": 35,
+    "question": "What is the minimum weekly time commitment required from an ECB Chair?",
+    "type": "specific",
+    "expected": [{"doc_name": "K_Roles and Responsibilities", "page": 12}],
+    "evidence": "Dedicate at least 20 hours/week for the board activities."
+},
+{
+    "id": 36,
+    "question": "What are the resignation and post-resignation procedures for Sub-Committee Chairs and members?",
+    "type": "broad",
+    "expected": [{"doc_name": "K_Roles and Responsibilities", "page": 9}],
+    "evidence": "SC Chairs and members wishing to resign must send an email to MCP, MC SC Responsible, LSc and the SC official email address."
+},
+{
+    "id": 37,
+    "question": "How much does each LC have to pay bi-annually to refill the Conference Reserve, and how many days do they have to pay after receiving the invoice?",
+    "type": "specific",
+    "expected": [{"doc_name": "L_Reserve Policy", "page": 2}],
+    "evidence": "Every LC shall be made liable for payment of INR 5,000 as the aforesaid mentioned amount for increment of the fund. The payment of the calculated amount shall be made bi-annually to the reserve fund as invoiced by the member committee."
+},
+{
+    "id": 38,
+    "question": "When an LC wants to amend its ratified budget from the AGM, how far in advance must it email the MCVP F before the re-ratification forum?",
+    "type": "specific",
+    "expected": [{"doc_name": "L_Reserve Policy", "page": 9}],
+    "evidence": "the concerned LC must raise a request to the MCVP F via e-mail in the format prescribed by the MCVP For a minimum of 21 Days in advance to the re-ratification forum in the LC."
+},
+{
+    "id": 39,
+    "question": "What are the circumstances under which the Operational Reserve can be used and how is the decision made to mobilize it?",
+    "type": "broad",
+    "expected": [{"doc_name": "L_Reserve Policy", "page": 4}, {"doc_name": "L_Reserve Policy", "page": 5}],
+    "evidence": "The operation Reserve is subject to exist for use in order to cater to the smooth functioning of all the operational needs of and by the MC under certain 'dire circumstances'."
+},
+{
+    "id": 40,
+    "question": "How many days before the JNC NPM must the voting form for appointing the next IAB Chair be released?",
+    "type": "specific",
+    "expected": [{"doc_name": "M_Internal Audit Board Charter", "page": 2}],
+    "evidence": "The Voting Form for appointing the next IAB Chair must be released 45 days before JNC NPM."
+},
+{
+    "id": 41,
+    "question": "What voting majority is needed by the FOCUS commission to discharge an IAB Chair or member?",
+    "type": "specific",
+    "expected": [{"doc_name": "M_Internal Audit Board Charter", "page": 3}],
+    "evidence": "Discharge of the IAB Chair or member is done by a round of voting by the FOCUS commission with a majority of 2/3rd of voting members."
+},
+{
+    "id": 42,
+    "question": "What is the purpose and scope of the Internal Audit Board's auditing activities?",
+    "type": "broad",
+    "expected": [{"doc_name": "M_Internal Audit Board Charter", "page": 2}],
+    "evidence": "The scope of Internal auditing of the aforementioned body are as follows: 2.1.1. Organisational governance, 2.1.2. Risk management"
+},
+{
+    "id": 43,
+    "question": "Where is the current office for the AIESEC in India Member Committee located?",
+    "type": "specific",
+    "expected": [{"doc_name": "Main Compendium", "page": 5}],
+    "evidence": "The current office for the Member Committee is: No. 708 Ellora Fiesta, Gaondevi Marg, Sector 11, Sanpada, Navi Mumbai, Maharashtra, India - 400614."
+},
+{
+    "id": 44,
+    "question": "How many terms can an individual serve on the MC in positions other than the Member Committee President?",
+    "type": "specific",
+    "expected": [{"doc_name": "Main Compendium", "page": 4}],
+    "evidence": "3.4.2. Two terms on the MC for all positions other than MCP"
+},
+{
+    "id": 45,
+    "question": "What are the six values in AIESEC's Leadership Development Model and their defining elements?",
+    "type": "broad",
+    "expected": [{"doc_name": "Main Compendium", "page": 3}],
+    "evidence": "AIESEC's leadership development model seeks to prepare youth to take a stand on what they care about and embody the AIESEC values for long-lasting impact."
+},
+{
+    "id": 46,
+    "question": "How soon after a quarter ends does the national office have to send out member fee calculations and invoices?", 
+    "type": "specific", 
+    "expected": [{"doc_name": "O_MC Service Model", "page": 4}], 
+    "evidence": "Release calculations of Member Fees and invoices quarterly within 20 days of the end of each quarter."
+},
+{
+    "id": 47,
+    "question": "How many coaching visits is every local entity guaranteed from the national team during one term?",
+    "type": "specific",
+    "expected": [{"doc_name": "O_MC Service Model", "page": 5}],
+    "evidence": "To deliver at least 2 coaching visits to all entities in one MC term"
+},
+{
+    "id": 48,
+    "question": "What does the national team do to manage the brand, public relations and external communications?",
+    "type": "broad",
+    "expected": [{"doc_name": "O_MC Service Model", "page": 11}],
+    "evidence": "To enhance the National brand of AIESEC in the market through PR and Marketing activities and align the network on branding and external communications."
+},
+{
+    "id": 49,
+    "question": "What is the age requirement for someone to qualify as an Exchange Participant on an AIESEC exchange program?",
+    "type": "specific",
+    "expected": [{"doc_name": "P_AIESEC Portfolio Internal Policies Last Update IC 2025", "page": 37}],
+    "evidence": "Be a person within the ages of 18 to 30 years old at the moment of signature of the exchange contract and reaching the \"Approval\" stage on the AIESEC official platform."
+},
+{
+    "id": 50,
+    "question": "How many days before the start of a Global Talent exchange do I have to let AIESEC know if I'm no longer available to go?",
+    "type": "specific",
+    "expected": [{"doc_name": "P_AIESEC Portfolio Internal Policies Last Update IC 2025", "page": 46}],
+    "evidence": "For Global Talent (GTa): Maximum fifty-six (56) days before the Realization day."
+},
+{
+    "id": 51,
+    "question": "What are the three main phases of the AIESEC Portfolio, and what is each one meant to do?",
+    "type": "broad",
+    "expected": [{"doc_name": "P_AIESEC Portfolio Internal Policies Last Update IC 2025", "page": 3}, {"doc_name": "P_AIESEC Portfolio Internal Policies Last Update IC 2025", "page": 4}],
+    "evidence": "The AIESEC Portfolio consists of three different phases: ... Engagement with AIESEC (EwA): This phase includes all the activities, programs and products that AIESEC provides to spark an interest in young people with the organization and with the concept of leadership development. ... Experiential Leadership Development (ELD): This phase includes the authorized programs of the organization, which are the primary impact of AIESEC and aim to develop leadership qualities and skills in young people. ... Life-Long Connection: This phase includes all the activities related to the Alumni community."
+},
+{
+    "id": 52,
+    "question": "If my LC submits a forged document during an ECB audit, how much will we be fined?",
+    "type": "specific",
+    "expected": [{"doc_name": "R_Quality Control and Assurance Sub-Document _ OPSC", "page": 8}],
+    "evidence": "Local Entities found submitting forged or fabricated documents under ECB audits would be fined INR 5,000 after a thorough investigation by the ECB Chair for every such document identified."
+},
+{
+    "id": 53,
+    "question": "When do we have to send the pickup form to an incoming intern before their realization date?",
+    "type": "specific",
+    "expected": [{"doc_name": "R_Quality Control and Assurance Sub-Document _ OPSC", "page": 9}],
+    "evidence": "The pickup form must be sent to the EP before RE date by a minimum of 2 weeks in advance."
+},
+{
+    "id": 54,
+    "question": "How does the monthly ECB legalities audit schedule work for entities in India, from uploading documents to the final report?",
+    "type": "broad",
+    "expected": [{"doc_name": "R_Quality Control and Assurance Sub-Document _ OPSC", "page": 4}, {"doc_name": "R_Quality Control and Assurance Sub-Document _ OPSC", "page": 5}],
+    "evidence": "ECB will audit on a monthly basis using Legal Archives as the tool. (legal.aiesec.in). ... The deadline for updating legalities for Approved, Realized and Finished EPs from that month will be on the 4th of the next month. ... till the 10th of next month, where ECB will send over the initial report. Every 12th day of the next month, Entities need to send in the incomplete/missing documents. Every 14th day of the next month, ECB will report to the Focus with the final audit report."
+},
+{
+    "id": 55,
+    "question": "What is the maximum amount of cash an entity is allowed to keep on hand at any time without getting special approval?",
+    "type": "specific",
+    "expected": [{"doc_name": "S_Finance Policy", "page": 3}],
+    "evidence": "An entity can keep a maximum of INR 10,000 as cash in hand at any point of time."
+},
+{
+    "id": 56,
+    "question": "How much is the standard pricing for an outgoing Global Volunteer exchange?",
+    "type": "specific",
+    "expected": [{"doc_name": "S_Finance Policy", "page": 7}],
+    "evidence": "OGV | All durations | 18,000.00"
+},
+{
+    "id": 57,
+    "question": "What are the steps an LC has to follow to re-ratify its budget after it has already been approved at the AGM?",
+    "type": "broad",
+    "expected": [{"doc_name": "S_Finance Policy", "page": 8}, {"doc_name": "S_Finance Policy", "page": 9}],
+    "evidence": "In the event of such re-ratification, the concerned LC must raise a request to the MCVP F&L via e-mail in the format prescribed by the MCVP F&L or a minimum of 21 Days in advance to the re-ratification forum in the LC. ... Post the approval from the MCVP F&L, the concerned LC can begin to make edits on the budget sheet ... Post the changes, the respective LC must seek approval from the MCVP F&L ... Post this stage of approval, a formal forum must be called for with the voting members for the facilitation of re-ratification. ... The changes made in the budget must be passed by a simple majority of the voting members of the respective LC."
+}
+]

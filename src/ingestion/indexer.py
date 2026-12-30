@@ -1,3 +1,4 @@
+import re
 import sys
 
 import faiss
@@ -15,6 +16,71 @@ from src.config import (
 from src.ingestion.loader import load_pages
 from src.utils.exception import OrgMindException
 from src.utils.logger import logging
+
+
+HEADING_PATTERN = re.compile(r"^\d+(?:\.\d+)?\.\s+.+$")
+
+
+def _is_heading(line):
+    line = line.strip()
+    return (
+        len(line) < 80
+        and HEADING_PATTERN.match(line)
+        and not line.endswith((".", ";", ","))
+    )
+
+
+def _set_node_headings(nodes, records):
+    page_text = {
+        (record["doc_name"], record["page"]): record["text"]
+        for record in records
+    }
+    current_doc_name = None
+    current_heading = ""
+
+    for node in nodes:
+        metadata = node.metadata
+        doc_name = metadata.get("doc_name")
+
+        if doc_name != current_doc_name:
+            current_doc_name = doc_name
+            current_heading = ""
+
+        heading = ""
+        page = metadata.get("page")
+        start_char_idx = getattr(node, "start_char_idx", None)
+        text = page_text.get((doc_name, page), "")
+
+        if text and isinstance(start_char_idx, int):
+            line_offset = 0
+            for line in text.splitlines():
+                if line_offset >= start_char_idx:
+                    break
+                if _is_heading(line):
+                    heading = line.strip()
+                line_offset += len(line) + 1
+
+        if heading:
+            current_heading = heading
+
+        if not heading:
+            node_text = node.get_content()
+            first_line = node_text.splitlines()[0].strip() if node_text.splitlines() else ""
+            if _is_heading(first_line):
+                heading = first_line
+                current_heading = heading
+
+        node.metadata["heading"] = current_heading
+        node.excluded_embed_metadata_keys = list(
+            node.excluded_embed_metadata_keys
+        )
+        if "heading" not in node.excluded_embed_metadata_keys:
+            node.excluded_embed_metadata_keys.append("heading")
+        node.excluded_llm_metadata_keys = list(
+            node.excluded_llm_metadata_keys
+        )
+        if "heading" not in node.excluded_llm_metadata_keys:
+            node.excluded_llm_metadata_keys.append("heading")
 
 
 def build_index():
@@ -36,6 +102,7 @@ def build_index():
 
         splitter = SentenceSplitter(chunk_size=350, chunk_overlap=50)
         nodes = splitter.get_nodes_from_documents(documents)
+        _set_node_headings(nodes, records)
 
         faiss_index = faiss.IndexFlatL2(EMBEDDING_DIMENSION)
         vector_store = FaissVectorStore(faiss_index=faiss_index)
