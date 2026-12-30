@@ -6,10 +6,10 @@ llama-index-llms-groq
 
 # Vector search
 faiss-cpu
+rank-bm25
 
 # Embeddings
 sentence-transformers
-rank-bm25
 
 # LLM
 groq
@@ -21,7 +21,7 @@ PyPDF2
 nemoguardrails
 
 # UI
-streamlit
+flask
 
 # Utilities
 python-dotenv

@@ -209,5 +209,44 @@
       ],
       "num_questions": 57
     }
+  },
+  {
+    "date": "2026-12-30T12:23:22+00:00",
+    "description": "Reranker, fixed label Q40",
+    "git_commit": "a43c7d4",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7192982456140351,
+      "hit_at_5": 0.9122807017543859,
+      "mrr": 0.7988304093567251,
+      "avg_time": 2.364365461402932,
+      "p95_time": 3.255771000025561,
+      "missed_ids": [
+        15,
+        27,
+        44,
+        46,
+        47
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T12:27:38+00:00",
+    "description": "BM25 + FAISS + reranker",
+    "git_commit": "fb2e3ab",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7368421052631579,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.82953216374269,
+      "avg_time": 2.528564512282365,
+      "p95_time": 4.499871600011829,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
   }
 ]
