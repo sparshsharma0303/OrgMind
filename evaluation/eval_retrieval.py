@@ -138,7 +138,7 @@ def _validate_dataset():
     return dataset
 
 
-def evaluate(retrieve_fn, top_k=10):
+def evaluate(retrieve_fn, top_k=5):
     dataset = _validate_dataset()
 
     # Warm the retriever and embedding/reranker caches before timing.
@@ -314,7 +314,7 @@ def main():
     )
     parser.add_argument(
         "--retriever",
-        choices=["baseline", "reranked"],
+        choices=["baseline", "reranked", "hybrid"],
         default="baseline",
         help="Retriever to evaluate",
     )
@@ -330,13 +330,17 @@ def main():
             from src.retrieval.retriever import retrieve_reranked
 
             retrieve_fn = retrieve_reranked
+        elif args.retriever == "hybrid":
+            from src.retrieval.retriever import retrieve_hybrid
+
+            retrieve_fn = retrieve_hybrid
         else:
             from src.retrieval.retriever import retrieve
 
             retrieve_fn = retrieve
 
         description = args.description or args.retriever
-        metrics = evaluate(retrieve_fn, top_k=10)
+        metrics = evaluate(retrieve_fn, top_k=5)
         save_result(metrics, description)
     except Exception as exc:
         print(f"Evaluation failed: {exc}", file=sys.stderr)

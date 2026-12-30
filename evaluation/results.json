@@ -118,5 +118,96 @@
       ],
       "num_questions": 57
     }
+  },
+  {
+    "date": "2026-12-30T12:10:51+00:00",
+    "description": "FAISS only, fixed label Q40",
+    "git_commit": "e48ab0d",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.5614035087719298,
+      "hit_at_5": 0.8245614035087719,
+      "mrr": 0.6716374269005848,
+      "avg_time": 0.06147007368660221,
+      "p95_time": 0.09247289999620989,
+      "missed_ids": [
+        8,
+        20,
+        25,
+        26,
+        27,
+        40,
+        44,
+        46,
+        47,
+        56
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T12:14:01+00:00",
+    "description": "Reranker, fixed label Q40",
+    "git_commit": "e48ab0d",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7017543859649122,
+      "hit_at_5": 0.8947368421052632,
+      "mrr": 0.7812865497076023,
+      "avg_time": 2.0164700649125225,
+      "p95_time": 2.4307505000033416,
+      "missed_ids": [
+        15,
+        27,
+        40,
+        44,
+        46,
+        47
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T12:17:33+00:00",
+    "description": "BM25 + FAISS + reranker",
+    "git_commit": "e48ab0d",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7192982456140351,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8207602339181286,
+      "avg_time": 2.2267098666629304,
+      "p95_time": 3.214094000024488,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-30T12:19:40+00:00",
+    "description": "FAISS only, fixed label Q40",
+    "git_commit": "e48ab0d",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.5789473684210527,
+      "hit_at_5": 0.8421052631578947,
+      "mrr": 0.6891812865497076,
+      "avg_time": 0.07086376666669375,
+      "p95_time": 0.09591430000727996,
+      "missed_ids": [
+        8,
+        20,
+        25,
+        26,
+        27,
+        44,
+        46,
+        47,
+        56
+      ],
+      "num_questions": 57
+    }
   }
 ]

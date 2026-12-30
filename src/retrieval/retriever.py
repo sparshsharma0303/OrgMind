@@ -8,6 +8,7 @@ from llama_index.llms.groq import Groq
 from llama_index.vector_stores.faiss import FaissVectorStore
 
 from src.config import EMBEDDING_MODEL, ROUTER_MODEL, STORAGE_DIR
+from src.retrieval.bm25 import search as bm25_search
 from src.retrieval.reranker import rerank
 from src.utils.exception import OrgMindException
 from src.utils.logger import logging
@@ -96,6 +97,7 @@ def retrieve(question, top_k=6):
                 "doc_name": metadata.get("doc_name"),
                 "page": metadata.get("page"),
                 "heading": metadata.get("heading", "") or "",
+                "node_id": node.node.node_id,
                 "score": node.score,
             })
 
@@ -113,3 +115,38 @@ def retrieve(question, top_k=6):
 def retrieve_reranked(question, top_k=5):
     chunks = retrieve(question, top_k=20)
     return rerank(question, chunks, top_k=top_k)
+
+
+def retrieve_hybrid(question, top_k=5):
+    faiss_results = retrieve(question, top_k=20)
+    bm25_results = bm25_search(question, top_k=20)
+
+    fused = {}
+    for rank, chunk in enumerate(faiss_results, start=1):
+        node_id = chunk["node_id"]
+        if node_id not in fused:
+            fused[node_id] = {"chunk": dict(chunk), "rrf_score": 0.0}
+        fused[node_id]["rrf_score"] += 1.0 / (60 + rank)
+
+    for rank, chunk in enumerate(bm25_results, start=1):
+        node_id = chunk["node_id"]
+        if node_id not in fused:
+            fused[node_id] = {"chunk": dict(chunk), "rrf_score": 0.0}
+        else:
+            for key, value in chunk.items():
+                if key not in fused[node_id]["chunk"] or not fused[node_id]["chunk"][key]:
+                    fused[node_id]["chunk"][key] = value
+        fused[node_id]["rrf_score"] += 1.0 / (60 + rank)
+
+    candidates = []
+    for node_id, entry in fused.items():
+        chunk = dict(entry["chunk"])
+        chunk["node_id"] = node_id
+        chunk["rrf_score"] = entry["rrf_score"]
+        candidates.append(chunk)
+
+    candidates.sort(
+        key=lambda chunk: chunk["rrf_score"],
+        reverse=True,
+    )
+    return rerank(question, candidates[:20], top_k=top_k)

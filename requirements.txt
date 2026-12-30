@@ -9,6 +9,7 @@ faiss-cpu
 
 # Embeddings
 sentence-transformers
+rank-bm25
 
 # LLM
 groq

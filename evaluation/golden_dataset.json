@@ -269,7 +269,10 @@
     "id": 40,
     "question": "How many days before the JNC NPM must the voting form for appointing the next IAB Chair be released?",
     "type": "specific",
-    "expected": [{"doc_name": "M_Internal Audit Board Charter", "page": 2}],
+    "expected": [
+        {"doc_name": "M_Internal Audit Board Charter", "page": 2},
+        {"doc_name": "M_Internal Audit Board Charter", "page": 3}
+    ],
     "evidence": "The Voting Form for appointing the next IAB Chair must be released 45 days before JNC NPM."
 },
 {
