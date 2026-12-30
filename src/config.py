@@ -14,3 +14,4 @@ ROUTER_MODEL = "openai/gpt-oss-20b"
 FUSION_MODEL = "openai/gpt-oss-120b"
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 EMBEDDING_DIMENSION = 384
+RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"

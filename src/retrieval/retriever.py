@@ -8,6 +8,7 @@ from llama_index.llms.groq import Groq
 from llama_index.vector_stores.faiss import FaissVectorStore
 
 from src.config import EMBEDDING_MODEL, ROUTER_MODEL, STORAGE_DIR
+from src.retrieval.reranker import rerank
 from src.utils.exception import OrgMindException
 from src.utils.logger import logging
 
@@ -106,3 +107,8 @@ def retrieve(question, top_k=6):
     except Exception as exc:
         logging.error("Failed to retrieve from the AIESEC index: %s", exc)
         raise OrgMindException(str(exc), sys)
+
+
+def retrieve_reranked(question, top_k=5):
+    chunks = retrieve(question, top_k=20)
+    return rerank(question, chunks, top_k=top_k)
