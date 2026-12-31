@@ -10,7 +10,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 EVALUATION_DIR = PROJECT_ROOT / "evaluation"
-DATASET_PATH = EVALUATION_DIR / "golden_dataset.json"
+DATASET_PATH = PROJECT_ROOT / "goldens" / "golden_dataset_retriever.json"
 RESULTS_PATH = EVALUATION_DIR / "results.json"
 SUMMARY_PATH = EVALUATION_DIR / "summary.md"
 INDEX_DOCSTORE_PATH = PROJECT_ROOT / "storage" / "aiesec" / "docstore.json"

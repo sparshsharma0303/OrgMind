@@ -248,5 +248,59 @@
       ],
       "num_questions": 57
     }
+  },
+  {
+    "date": "2026-12-31T05:33:36+00:00",
+    "description": "After moving dataset",
+    "git_commit": "a454f30",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7192982456140351,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8207602339181286,
+      "avg_time": 2.6018447684258907,
+      "p95_time": 3.991509099956602,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-31T14:34:19+00:00",
+    "description": "After moving dataset",
+    "git_commit": "a454f30",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7192982456140351,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8207602339181286,
+      "avg_time": 2.4389624859567878,
+      "p95_time": 2.8968752999790013,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2026-12-31T14:40:17+00:00",
+    "description": "Restored Q40 label",
+    "git_commit": "a454f30",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7368421052631579,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.82953216374269,
+      "avg_time": 2.2619938368402552,
+      "p95_time": 2.7779253000044264,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
   }
 ]

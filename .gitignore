@@ -18,4 +18,5 @@ __pycache__/
 PageIndex/
 
 docs/
+goldens/
 evaluation/golden_dataset.json
