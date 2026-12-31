@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OrgMind</title>
     <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </head>
 <body>
     <div class="app-shell" id="appShell">
@@ -15,16 +17,21 @@
             </div>
 
             <button class="new-chat" id="newChat" type="button">+ New chat</button>
+            <input class="search-input chat-search" id="chatSearch" type="search" placeholder="Search chats">
 
-            <section class="sidebar-section">
-                <div class="section-heading">
-                    <span>Chats</span>
-                    <span class="chat-management">
-                        <button class="icon-button small" id="clearCurrentChat" type="button" aria-label="Clear current chat">⌫</button>
-                        <button class="icon-button small" id="deleteAllChats" type="button" aria-label="Delete all chats">×</button>
-                    </span>
-                </div>
+            <section class="sidebar-middle chat-section" id="sidebarMiddle">
+                <div class="section-heading pinned-heading" id="pinnedHeading"><span>Pinned</span></div>
+                <div class="chat-list" id="pinnedChatList"></div>
+                <div class="section-heading"><span>Chats</span></div>
                 <div class="chat-list" id="chatList"></div>
+                <div class="chat-management">
+                    <button class="text-button" id="clearCurrentChat" type="button">Clear current</button>
+                    <button class="text-button" id="deleteAllChats" type="button">Delete all</button>
+                </div>
+                <details class="archive-section" id="archiveSection">
+                    <summary>Archive</summary>
+                    <div class="chat-list" id="archivedChatList"></div>
+                </details>
             </section>
 
             <section class="sidebar-section document-section">

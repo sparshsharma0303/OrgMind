@@ -20,7 +20,8 @@ def document_list():
     for pdf_path in sorted(DOCS_DIR.glob("*.pdf"), key=lambda path: path.name.lower()):
         doc_name = pdf_path.stem
         if doc_name.lower().endswith(".docx"):
-            doc_name = doc_name[:-5]
+            doc_name = doc_name[:-5].strip()
+        doc_name = doc_name.strip()
         documents.append({
             "doc_name": doc_name,
             "filename": pdf_path.name,
