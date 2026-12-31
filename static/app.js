@@ -1,5 +1,5 @@
 (function () {
-    "strict";
+    "use strict";
 
     const STORAGE_KEY = "orgmind-chats-v1";
     const THEME_KEY = "orgmind-theme";
@@ -7,9 +7,12 @@
     let activeChatId = null;
     let documents = [];
     let activeRequest = null;
-    let currentStreamingMessage = null;
+    let openMenu = null;
 
     const chatList = document.getElementById("chatList");
+    const pinnedChatList = document.getElementById("pinnedChatList");
+    const archivedChatList = document.getElementById("archivedChatList");
+    const chatSearch = document.getElementById("chatSearch");
     const messagesEl = document.getElementById("messages");
     const emptyState = document.getElementById("emptyState");
     const questionInput = document.getElementById("questionInput");
@@ -26,9 +29,7 @@
 
     function safeStorageGet() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return [];
-            const parsed = JSON.parse(raw);
+            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
             return Array.isArray(parsed) ? parsed : [];
         } catch (_) {
             return [];
@@ -49,7 +50,10 @@
         const chat = {
             id: String(Date.now()) + "-" + Math.random().toString(16).slice(2),
             title: title || "New chat",
-            messages: []
+            messages: [],
+            pinned: false,
+            archived: false,
+            unread: false
         };
         chats.unshift(chat);
         activeChatId = chat.id;
@@ -58,51 +62,169 @@
         return chat;
     }
 
-    function renderChatList() {
-        chatList.replaceChildren();
-        chats.forEach(chat => {
-            const item = document.createElement("div");
-            item.className = "chat-item" + (chat.id === activeChatId ? " active" : "");
+    function closeMenu() {
+        if (openMenu) openMenu.remove();
+        openMenu = null;
+    }
 
-            const title = document.createElement("button");
-            title.type = "button";
-            title.className = "chat-title";
-            title.textContent = chat.title;
-            title.addEventListener("click", () => {
-                activeChatId = chat.id;
-                renderAll();
-            });
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            area.remove();
+        }
+    }
 
-            const rename = document.createElement("button");
-            rename.type = "button";
-            rename.className = "chat-action";
-            rename.textContent = "✎";
-            rename.setAttribute("aria-label", "Rename chat");
-            rename.addEventListener("click", () => {
-                const nextTitle = prompt("Rename chat", chat.title);
-                if (nextTitle && nextTitle.trim()) {
-                    chat.title = nextTitle.trim();
+    function openChatMenu(button, chat) {
+        closeMenu();
+        const menu = document.createElement("div");
+        menu.className = "chat-menu";
+
+        const items = [
+            [chat.pinned ? "Unpin" : "Pin", () => {
+                chat.pinned = !chat.pinned;
+                safeStorageSet();
+                renderChatList();
+            }],
+            ["Rename", () => {
+                const title = prompt("Rename chat", chat.title);
+                if (title && title.trim()) {
+                    chat.title = title.trim();
                     safeStorageSet();
                     renderChatList();
                 }
-            });
-
-            const remove = document.createElement("button");
-            remove.type = "button";
-            remove.className = "chat-action";
-            remove.textContent = "×";
-            remove.setAttribute("aria-label", "Delete chat");
-            remove.addEventListener("click", () => {
-                if (!confirm("Delete this chat?")) return;
-                chats = chats.filter(candidate => candidate.id !== chat.id);
-                if (activeChatId === chat.id) activeChatId = chats[0] ? chats[0].id : null;
+            }],
+            ["Copy link", () => {
+                copyText(location.origin + "/#chat/" + encodeURIComponent(chat.id));
+            }],
+            ["Mark as unread", () => {
+                chat.unread = true;
+                safeStorageSet();
+                renderChatList();
+            }],
+            [chat.archived ? "Unarchive" : "Move to Archive", () => {
+                chat.archived = !chat.archived;
+                if (activeChatId === chat.id && chat.archived) activeChatId = null;
                 safeStorageSet();
                 renderAll();
-            });
+            }],
+            ["Delete", () => {
+                if (!confirm("Delete this chat?")) return;
+                chats = chats.filter(candidate => candidate.id !== chat.id);
+                if (activeChatId === chat.id) activeChatId = chats.find(item => !item.archived)?.id || null;
+                safeStorageSet();
+                renderAll();
+            }]
+        ];
 
-            item.append(title, rename, remove);
-            chatList.appendChild(item);
+        items.forEach(([label, handler], index) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.textContent = label;
+            if (label === "Delete") item.className = "delete-menu-item";
+            item.addEventListener("click", () => {
+                closeMenu();
+                handler();
+            });
+            menu.appendChild(item);
         });
+
+        document.body.appendChild(menu);
+        const rect = button.getBoundingClientRect();
+        const margin = 8;
+        const menuWidth = 180;
+        const menuHeight = menu.offsetHeight;
+
+        let left = rect.right + 4;
+        if (left + menuWidth > window.innerWidth - margin) {
+            left = rect.left - menuWidth - 4;
+        }
+        left = Math.max(margin, Math.min(left, window.innerWidth - menuWidth - margin));
+
+        let top = rect.bottom + 4;
+        if (top + menuHeight + margin > window.innerHeight) {
+            top = rect.top - menuHeight - 4;
+        }
+        top = Math.max(margin, Math.min(top, window.innerHeight - menuHeight - margin));
+
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+        openMenu = menu;
+    }
+
+    function chatMatches(chat, query) {
+        if (!query) return true;
+        if ((chat.title || "").toLowerCase().includes(query)) return true;
+        return (chat.messages || []).some(message =>
+            (message.content || "").toLowerCase().includes(query)
+        );
+    }
+
+    function renderChatList() {
+        pinnedChatList.replaceChildren();
+        chatList.replaceChildren();
+        archivedChatList.replaceChildren();
+        const query = (chatSearch.value || "").toLowerCase().trim();
+
+        const active = chats.filter(chat =>
+            !chat.archived && chatMatches(chat, query)
+        );
+        active.filter(chat => chat.pinned).forEach(chat => {
+            pinnedChatList.appendChild(createChatRow(chat));
+        });
+        document.getElementById("pinnedHeading").classList.toggle(
+            "hidden",
+            chats.filter(chat => chat.pinned && !chat.archived).length === 0
+        );
+        active.filter(chat => !chat.pinned).forEach(chat => {
+            chatList.appendChild(createChatRow(chat));
+        });
+        chats.filter(chat =>
+            chat.archived && chatMatches(chat, query)
+        ).forEach(chat => {
+            archivedChatList.appendChild(createChatRow(chat));
+        });
+    }
+
+    function createChatRow(chat) {
+        const row = document.createElement("div");
+        row.className = "chat-item" + (chat.id === activeChatId ? " active" : "");
+
+        if (chat.unread) {
+            const dot = document.createElement("span");
+            dot.className = "unread-dot";
+            row.appendChild(dot);
+        }
+
+        const title = document.createElement("button");
+        title.type = "button";
+        title.className = "chat-title";
+        title.textContent = chat.title;
+        title.addEventListener("click", () => {
+            activeChatId = chat.id;
+            chat.unread = false;
+            history.replaceState(null, "", "#chat/" + chat.id);
+            safeStorageSet();
+            renderAll();
+        });
+
+        const menuButton = document.createElement("button");
+        menuButton.type = "button";
+        menuButton.className = "chat-more";
+        menuButton.textContent = "⋯";
+        menuButton.setAttribute("aria-label", "Chat menu");
+        menuButton.addEventListener("click", event => {
+            event.stopPropagation();
+            openChatMenu(menuButton, chat);
+        });
+
+        row.append(title, menuButton);
+        return row;
     }
 
     function textElement(tag, className, text) {
@@ -118,6 +240,48 @@
         if (page) url += "#page=" + encodeURIComponent(String(page));
         pdfFrame.src = url;
         pdfPanel.hidden = false;
+        appShell.classList.add("pdf-open");
+    }
+
+    function renderMarkdown(container, markdown) {
+        if (typeof marked === "undefined" || typeof DOMPurify === "undefined") {
+            container.textContent = markdown;
+            return;
+        }
+
+        marked.setOptions({ breaks: true, gfm: true });
+        const rawHtml = marked.parse(markdown || "");
+        container.innerHTML = DOMPurify.sanitize(rawHtml, {
+            ALLOWED_URI_REGEXP: /^(?:(?:https?:)|(?:mailto:)|(?:#))/i,
+            FORBID_TAGS: ["img", "a", "form", "style"]
+        });
+        transformCitationText(container);
+    }
+
+    function transformCitationText(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach(node => {
+            const text = node.nodeValue;
+            if (!text) return;
+            const citationPattern = /(?:【[^【】]+?,\s*p\.\s*\d+】|\[[^\[\]]+?,\s*p\.\s*\d+\])/g;
+            if (!citationPattern.test(text)) return;
+            const fragment = document.createDocumentFragment();
+            let lastIndex = 0;
+            text.replace(citationPattern, (citation, offset) => {
+                fragment.append(document.createTextNode(text.slice(lastIndex, offset)));
+                const chip = document.createElement("span");
+                chip.className = "citation-chip";
+                chip.textContent = citation;
+                fragment.appendChild(chip);
+                lastIndex = offset + citation.length;
+                return citation;
+            });
+            fragment.append(document.createTextNode(text.slice(lastIndex)));
+            node.replaceWith(fragment);
+        });
     }
 
     function renderSources(container, sources) {
@@ -132,9 +296,7 @@
             const docName = source.doc_name || "Document";
             const page = source.page;
             button.textContent = page ? docName + ", p. " + page : docName;
-            button.addEventListener("click", () => {
-                openDocument(docName, source.filename, page);
-            });
+            button.addEventListener("click", () => openDocument(docName, source.filename, page));
             details.appendChild(button);
         });
         container.appendChild(details);
@@ -155,7 +317,9 @@
                 bubble.textContent = message.content;
                 row.appendChild(bubble);
             } else {
-                const content = textElement("div", "assistant-content", message.content);
+                const content = document.createElement("div");
+                content.className = "assistant-content markdown";
+                renderMarkdown(content, message.content);
                 row.appendChild(content);
                 renderSources(row, message.sources);
                 const actions = document.createElement("div");
@@ -164,55 +328,78 @@
                 copy.type = "button";
                 copy.className = "copy-button";
                 copy.textContent = "Copy";
-                copy.addEventListener("click", () => {
-                    navigator.clipboard && navigator.clipboard.writeText(message.content).catch(() => {});
-                });
+                copy.addEventListener("click", () => copyText(message.content));
                 actions.appendChild(copy);
                 row.appendChild(actions);
             }
             messagesEl.appendChild(row);
         });
-        const chatArea = document.getElementById("chatArea");
-        chatArea.scrollTop = chatArea.scrollHeight;
+        document.getElementById("chatArea").scrollTop =
+            document.getElementById("chatArea").scrollHeight;
     }
 
     function renderAll() {
+        const chat = getActiveChat();
+        const newChatButton = document.getElementById("newChat");
+        newChatButton.classList.toggle(
+            "is-empty",
+            Boolean(chat && chat.title === "New chat" && chat.messages.length === 0)
+        );
         renderChatList();
         renderMessages();
     }
 
     function renderDocuments(filter) {
-        documentList.replaceChildren();
-        const query = (filter || "").toLowerCase().trim();
-        documents
-            .filter(document => document.doc_name.toLowerCase().includes(query))
-            .forEach(document => {
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = "document-item";
-                button.textContent = document.doc_name;
-                button.addEventListener("click", () => {
-                    openDocument(document.doc_name, document.filename);
-                });
-                documentList.appendChild(button);
-            });
+    documentList.replaceChildren();
+    const query = (filter || "").trim().toLowerCase();
+    documents
+        .filter(doc => doc.doc_name.toLowerCase().includes(query))
+        .forEach(doc => {
+            const link = document.createElement("a");
+            link.className = "document-item";
+            link.textContent = doc.doc_name;
+            link.title = doc.doc_name;
+            link.href = "/docs/" + encodeURIComponent(doc.filename);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            documentList.appendChild(link);
+        });
+        if (count === 0) {
+            const empty = document.createElement("div");
+            empty.className = "document-empty";
+            empty.textContent = query ? "No matching documents" : "No documents found";
+            documentList.appendChild(empty);
+        }
     }
 
     async function loadDocuments() {
         try {
-            const response = await fetch("/api/documents");
-            if (!response.ok) throw new Error("Could not load documents");
+            const response = await fetch("/api/documents", { cache: "no-store" });
+            if (!response.ok) throw new Error("Document request failed");
             const data = await response.json();
-            documents = Array.isArray(data) ? data : [];
-            renderDocuments("");
+            if (!Array.isArray(data)) throw new Error("Invalid document response");
+            documents = data;
+            if (documents.length === 0) {
+                documentList.replaceChildren();
+                const empty = document.createElement("div");
+                empty.className = "document-empty";
+                empty.textContent = "No documents found";
+                documentList.appendChild(empty);
+                return;
+            }
+            renderDocuments(documentSearch.value);
         } catch (_) {
             documents = [];
-            renderDocuments("");
+            documentList.replaceChildren();
+            const empty = document.createElement("div");
+            empty.className = "document-empty";
+            empty.textContent = "Unable to load documents";
+            documentList.appendChild(empty);
         }
     }
 
     function historyForRequest(chat) {
-        return chat.messages
+        return (chat.messages || [])
             .filter(message => message.role === "user" || message.role === "assistant")
             .slice(-6)
             .map(message => ({ role: message.role, content: message.content }));
@@ -222,16 +409,16 @@
         question = question.trim();
         if (!question || activeRequest) return;
         let chat = getActiveChat();
-        if (!chat) chat = createChat(question);
+        if (!chat || chat.archived) chat = createChat(question);
         if (chat.title === "New chat") chat.title = question.slice(0, 80);
 
         chat.messages.push({ role: "user", content: question });
         chat.messages.push({ role: "assistant", content: "", sources: [] });
+        chat.unread = false;
         safeStorageSet();
         renderAll();
 
         const assistantMessage = chat.messages[chat.messages.length - 1];
-        currentStreamingMessage = assistantMessage;
         sendButton.hidden = true;
         stopButton.hidden = false;
         const controller = new AbortController();
@@ -248,12 +435,10 @@
                 signal: controller.signal
             });
             if (!response.ok) {
-                let errorText = "Unable to answer right now.";
-                try {
-                    const error = await response.json();
-                    if (error.error) errorText = error.error;
-                } catch (_) {}
-                assistantMessage.content = errorText;
+                const error = await response.json().catch(() => null);
+                assistantMessage.content = error && error.error
+                    ? error.error
+                    : "Unable to answer right now.";
                 safeStorageSet();
                 renderMessages();
                 return;
@@ -268,14 +453,10 @@
                 buffer += decoder.decode(result.value, { stream: true });
                 const lines = buffer.split("\n");
                 buffer = lines.pop() || "";
-                for (const line of lines) {
-                    if (!line) continue;
+                lines.forEach(line => {
+                    if (!line) return;
                     let event;
-                    try {
-                        event = JSON.parse(line);
-                    } catch (_) {
-                        continue;
-                    }
+                    try { event = JSON.parse(line); } catch (_) { return; }
                     if (event.type === "sources") {
                         assistantMessage.sources = event.sources || [];
                         renderMessages();
@@ -286,7 +467,7 @@
                         assistantMessage.content = event.message || "Unable to answer right now.";
                         renderMessages();
                     }
-                }
+                });
             }
         } catch (error) {
             if (error.name !== "AbortError" && !assistantMessage.content) {
@@ -294,7 +475,6 @@
             }
         } finally {
             activeRequest = null;
-            currentStreamingMessage = null;
             sendButton.hidden = false;
             stopButton.hidden = true;
             safeStorageSet();
@@ -302,7 +482,7 @@
         }
     }
 
-    chatForm.addEventListener("submit", event => {
+    chatForm.onsubmit = event => {
         event.preventDefault();
         const question = questionInput.value;
         if (question.trim()) {
@@ -310,7 +490,7 @@
             questionInput.style.height = "auto";
             sendQuestion(question);
         }
-    });
+    };
 
     questionInput.addEventListener("keydown", event => {
         if (event.key === "Enter" && !event.shiftKey) {
@@ -333,6 +513,14 @@
         questionInput.focus();
     });
 
+    document.getElementById("clearCurrentChat").addEventListener("click", () => {
+        const chat = getActiveChat();
+        if (!chat || !confirm("Clear the current chat?")) return;
+        chat.messages = [];
+        safeStorageSet();
+        renderAll();
+    });
+
     document.getElementById("deleteAllChats").addEventListener("click", () => {
         if (!confirm("Delete all chats?")) return;
         chats = [];
@@ -341,23 +529,14 @@
         renderAll();
     });
 
-    document.getElementById("clearCurrentChat").addEventListener("click", () => {
-        const chat = getActiveChat();
-        if (!chat) return;
-        if (!confirm("Clear the current chat?")) return;
-        chat.messages = [];
-        safeStorageSet();
-        renderAll();
-    });
-
     document.getElementById("closePdf").addEventListener("click", () => {
         pdfPanel.hidden = true;
         pdfFrame.removeAttribute("src");
+        appShell.classList.remove("pdf-open");
     });
 
-    documentSearch.addEventListener("input", () => {
-        renderDocuments(documentSearch.value);
-    });
+    chatSearch.addEventListener("input", renderChatList);
+    documentSearch.addEventListener("input", () => renderDocuments(documentSearch.value));
 
     document.getElementById("sidebarToggle").addEventListener("click", () => {
         appShell.classList.toggle("sidebar-collapsed");
@@ -381,13 +560,40 @@
         });
     });
 
+    document.addEventListener("click", event => {
+        if (openMenu && !openMenu.contains(event.target)) closeMenu();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+    });
+
+    document.addEventListener("scroll", closeMenu, true);
+    window.addEventListener("resize", closeMenu);
+
+    function openLinkHash() {
+        const match = location.hash.match(/^#chat\/(.+)$/);
+        if (!match) return;
+        const id = decodeURIComponent(match[1]);
+        const chat = chats.find(candidate => candidate.id === id);
+        if (chat) {
+            activeChatId = id;
+            chat.unread = false;
+            safeStorageSet();
+            renderAll();
+        }
+    }
+
+    window.addEventListener("hashchange", openLinkHash);
+
     try {
         const savedTheme = localStorage.getItem(THEME_KEY);
         if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
     } catch (_) {}
 
     chats = safeStorageGet();
-    activeChatId = chats[0] ? chats[0].id : null;
+    activeChatId = chats.find(chat => !chat.archived)?.id || null;
+    openLinkHash();
     renderAll();
     loadDocuments();
 })();
