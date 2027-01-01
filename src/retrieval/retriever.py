@@ -7,9 +7,10 @@ from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from llama_index.llms.groq import Groq
 from llama_index.vector_stores.faiss import FaissVectorStore
 
-from src.config import EMBEDDING_MODEL, ROUTER_MODEL, STORAGE_DIR
+from src.config import DOCS_DIR, EMBEDDING_MODEL, ROUTER_MODEL, STORAGE_DIR
 from src.retrieval.bm25 import search as bm25_search
 from src.retrieval.reranker import rerank
+from src.ingestion.loader import load_pages
 from src.utils.exception import OrgMindException
 from src.utils.logger import logging
 
@@ -64,6 +65,7 @@ def query_single_doc(args):
 
 
 _retrieval_index = None
+_page_text_by_reference = None
 
 
 def _load_retrieval_index():
@@ -118,6 +120,11 @@ def retrieve_reranked(question, top_k=5):
 
 
 def retrieve_hybrid(question, top_k=5):
+    candidates = _hybrid_candidates(question)
+    return rerank(question, candidates[:20], top_k=top_k)
+
+
+def _hybrid_candidates(question):
     faiss_results = retrieve(question, top_k=20)
     bm25_results = bm25_search(question, top_k=20)
 
@@ -149,4 +156,40 @@ def retrieve_hybrid(question, top_k=5):
         key=lambda chunk: chunk["rrf_score"],
         reverse=True,
     )
-    return rerank(question, candidates[:20], top_k=top_k)
+    return candidates[:20]
+
+
+def _get_page_text_by_reference():
+    global _page_text_by_reference
+    if _page_text_by_reference is None:
+        _page_text_by_reference = {
+            (record["doc_name"], record["page"]): record["text"]
+            for record in load_pages(DOCS_DIR)
+        }
+        logging.info(
+            "Loaded %d full pages for page-level retrieval",
+            len(_page_text_by_reference),
+        )
+    return _page_text_by_reference
+
+
+def retrieve_pages(question, top_k=5):
+    candidates = _hybrid_candidates(question)
+    reranked_chunks = rerank(question, candidates, top_k=20)
+    page_text = _get_page_text_by_reference()
+
+    page_results = []
+    seen_pages = set()
+    for chunk in reranked_chunks:
+        reference = (chunk.get("doc_name"), chunk.get("page"))
+        if reference in seen_pages:
+            continue
+        seen_pages.add(reference)
+
+        page_chunk = dict(chunk)
+        page_chunk["text"] = page_text.get(reference, chunk.get("text", "") or "")
+        page_results.append(page_chunk)
+        if len(page_results) >= top_k:
+            break
+
+    return page_results

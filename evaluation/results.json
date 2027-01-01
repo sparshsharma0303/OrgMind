@@ -302,5 +302,23 @@
       ],
       "num_questions": 57
     }
+  },
+  {
+    "date": "2027-01-01T02:36:52+00:00",
+    "description": "Page-level context",
+    "git_commit": "7ba72f0",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7368421052631579,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8304093567251463,
+      "avg_time": 1.9724655631621237,
+      "p95_time": 2.2646357999765314,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
   }
 ]

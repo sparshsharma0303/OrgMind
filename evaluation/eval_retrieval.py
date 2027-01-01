@@ -314,7 +314,7 @@ def main():
     )
     parser.add_argument(
         "--retriever",
-        choices=["baseline", "reranked", "hybrid"],
+        choices=["baseline", "reranked", "hybrid", "pages"],
         default="baseline",
         help="Retriever to evaluate",
     )
@@ -334,6 +334,10 @@ def main():
             from src.retrieval.retriever import retrieve_hybrid
 
             retrieve_fn = retrieve_hybrid
+        elif args.retriever == "pages":
+            from src.retrieval.retriever import retrieve_pages
+
+            retrieve_fn = retrieve_pages
         else:
             from src.retrieval.retriever import retrieve
 

@@ -1,0 +1,770 @@
+[
+  {
+    "date": "2026-12-31T16:30:09+00:00",
+    "description": "Hybrid, gpt-6-luna judge",
+    "git_commit": "7ba72f0",
+    "judge_model": "gpt-6-luna",
+    "mean_recall": 0.8853801169590644,
+    "mean_precision": 0.8576023391812866,
+    "specific": {
+      "mean_recall": 0.876068376068376,
+      "mean_precision": 0.8294871794871795
+    },
+    "broad": {
+      "mean_recall": 0.9055555555555556,
+      "mean_precision": 0.9185185185185184
+    },
+    "per_id_scores": {
+      "1": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "2": {
+        "recall": 1.0,
+        "precision": 0.8666666666666667
+      },
+      "3": {
+        "recall": 1.0,
+        "precision": 0.7555555555555555
+      },
+      "4": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "5": {
+        "recall": 0.0,
+        "precision": 0.7000000000000001
+      },
+      "6": {
+        "recall": 1.0,
+        "precision": 0.8055555555555555
+      },
+      "7": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "8": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "9": {
+        "recall": 1.0,
+        "precision": 0.7555555555555555
+      },
+      "10": {
+        "recall": 0.5,
+        "precision": 0.95
+      },
+      "11": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "12": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "13": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "14": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "15": {
+        "recall": 0.0,
+        "precision": 0.8333333333333333
+      },
+      "16": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "17": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "18": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "19": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "20": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "21": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "22": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "23": {
+        "recall": 1.0,
+        "precision": 0.75
+      },
+      "24": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "25": {
+        "recall": 0.0,
+        "precision": 1.0
+      },
+      "26": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "27": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "28": {
+        "recall": 0.6666666666666666,
+        "precision": 1.0
+      },
+      "29": {
+        "recall": 1.0,
+        "precision": 0.45
+      },
+      "30": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "31": {
+        "recall": 0.5,
+        "precision": 1.0
+      },
+      "32": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "33": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "34": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "35": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "36": {
+        "recall": 0.75,
+        "precision": 1.0
+      },
+      "37": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "38": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "39": {
+        "recall": 0.5,
+        "precision": 0.8333333333333333
+      },
+      "40": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "41": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "42": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "43": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "44": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "45": {
+        "recall": 1.0,
+        "precision": 0.95
+      },
+      "46": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "47": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "48": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "49": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "50": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "51": {
+        "recall": 1.0,
+        "precision": 0.95
+      },
+      "52": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "53": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "54": {
+        "recall": 0.75,
+        "precision": 1.0
+      },
+      "55": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "56": {
+        "recall": 0.0,
+        "precision": 0.5
+      },
+      "57": {
+        "recall": 0.8,
+        "precision": 0.7000000000000001
+      }
+    },
+    "below_threshold_ids": [
+      5,
+      12,
+      15,
+      17,
+      25,
+      29,
+      35,
+      56
+    ]
+  },
+  {
+    "date": "2027-01-01T02:29:11+00:00",
+    "description": "retrieval hybrid",
+    "git_commit": "7ba72f0",
+    "judge_model": "gpt-6-luna",
+    "mean_recall": 0.8853801169590644,
+    "mean_precision": 0.8605263157894736,
+    "specific": {
+      "mean_recall": 0.876068376068376,
+      "mean_precision": 0.8337606837606837
+    },
+    "broad": {
+      "mean_recall": 0.9055555555555556,
+      "mean_precision": 0.9185185185185184
+    },
+    "per_id_scores": {
+      "1": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "2": {
+        "recall": 1.0,
+        "precision": 0.8666666666666667
+      },
+      "3": {
+        "recall": 1.0,
+        "precision": 0.7555555555555555
+      },
+      "4": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "5": {
+        "recall": 0.0,
+        "precision": 0.7000000000000001
+      },
+      "6": {
+        "recall": 1.0,
+        "precision": 0.8055555555555555
+      },
+      "7": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "8": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "9": {
+        "recall": 1.0,
+        "precision": 0.7555555555555555
+      },
+      "10": {
+        "recall": 0.5,
+        "precision": 0.95
+      },
+      "11": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "12": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "13": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "14": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "15": {
+        "recall": 0.0,
+        "precision": 1.0
+      },
+      "16": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "17": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "18": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "19": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "20": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "21": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "22": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "23": {
+        "recall": 1.0,
+        "precision": 0.75
+      },
+      "24": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "25": {
+        "recall": 0.0,
+        "precision": 1.0
+      },
+      "26": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "27": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "28": {
+        "recall": 0.6666666666666666,
+        "precision": 1.0
+      },
+      "29": {
+        "recall": 1.0,
+        "precision": 0.45
+      },
+      "30": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "31": {
+        "recall": 0.5,
+        "precision": 1.0
+      },
+      "32": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "33": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "34": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "35": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "36": {
+        "recall": 0.75,
+        "precision": 1.0
+      },
+      "37": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "38": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "39": {
+        "recall": 0.5,
+        "precision": 0.8333333333333333
+      },
+      "40": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "41": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "42": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "43": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "44": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "45": {
+        "recall": 1.0,
+        "precision": 0.95
+      },
+      "46": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "47": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "48": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "49": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "50": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "51": {
+        "recall": 1.0,
+        "precision": 0.95
+      },
+      "52": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "53": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "54": {
+        "recall": 0.75,
+        "precision": 1.0
+      },
+      "55": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "56": {
+        "recall": 0.0,
+        "precision": 0.5
+      },
+      "57": {
+        "recall": 0.8,
+        "precision": 0.7000000000000001
+      }
+    },
+    "below_threshold_ids": [
+      5,
+      12,
+      15,
+      17,
+      25,
+      29,
+      35,
+      56
+    ]
+  },
+  {
+    "date": "2027-01-01T02:56:38+00:00",
+    "description": "Page-level context",
+    "git_commit": "7ba72f0",
+    "judge_model": "gpt-6-luna",
+    "retriever": "pages",
+    "mean_recall": 0.9342105263157895,
+    "mean_precision": 0.8242690058479533,
+    "specific": {
+      "mean_recall": 0.9102564102564102,
+      "mean_precision": 0.7987179487179487
+    },
+    "broad": {
+      "mean_recall": 0.9861111111111112,
+      "mean_precision": 0.8796296296296297
+    },
+    "per_id_scores": {
+      "1": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "2": {
+        "recall": 1.0,
+        "precision": 0.8666666666666667
+      },
+      "3": {
+        "recall": 1.0,
+        "precision": 0.9166666666666666
+      },
+      "4": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "5": {
+        "recall": 1.0,
+        "precision": 0.7000000000000001
+      },
+      "6": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "7": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "8": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "9": {
+        "recall": 1.0,
+        "precision": 0.41666666666666663
+      },
+      "10": {
+        "recall": 1.0,
+        "precision": 0.5333333333333333
+      },
+      "11": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "12": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "13": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "14": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "15": {
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "16": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "17": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "18": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "19": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "20": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "21": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "22": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "23": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "24": {
+        "recall": 1.0,
+        "precision": 0.7
+      },
+      "25": {
+        "recall": 0.0,
+        "precision": 0.5
+      },
+      "26": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "27": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "28": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "29": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "30": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "31": {
+        "recall": 0.5,
+        "precision": 1.0
+      },
+      "32": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "33": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "34": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "35": {
+        "recall": 1.0,
+        "precision": 0.25
+      },
+      "36": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "37": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "38": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "39": {
+        "recall": 1.0,
+        "precision": 0.7
+      },
+      "40": {
+        "recall": 1.0,
+        "precision": 0.5
+      },
+      "41": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "42": {
+        "recall": 1.0,
+        "precision": 0.8666666666666667
+      },
+      "43": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "44": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "45": {
+        "recall": 1.0,
+        "precision": 0.8666666666666667
+      },
+      "46": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "47": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "48": {
+        "recall": 1.0,
+        "precision": 0.8333333333333333
+      },
+      "49": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "50": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "51": {
+        "recall": 0.75,
+        "precision": 1.0
+      },
+      "52": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "53": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "54": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "55": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "56": {
+        "recall": 0.0,
+        "precision": 0.5
+      },
+      "57": {
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    "below_threshold_ids": [
+      9,
+      12,
+      15,
+      17,
+      25,
+      35,
+      56
+    ]
+  }
+]
