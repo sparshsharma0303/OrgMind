@@ -114,19 +114,19 @@ def retrieve(question, top_k=6):
         raise OrgMindException(str(exc), sys)
 
 
-def retrieve_reranked(question, top_k=5):
-    chunks = retrieve(question, top_k=20)
+def retrieve_reranked(question, top_k=5, candidates=20):
+    chunks = retrieve(question, top_k=candidates)
     return rerank(question, chunks, top_k=top_k)
 
 
-def retrieve_hybrid(question, top_k=5):
-    candidates = _hybrid_candidates(question)
-    return rerank(question, candidates[:20], top_k=top_k)
+def retrieve_hybrid(question, top_k=5, candidates=20):
+    fused_candidates = _hybrid_candidates(question, candidate_count=candidates)
+    return rerank(question, fused_candidates, top_k=top_k)
 
 
-def _hybrid_candidates(question):
-    faiss_results = retrieve(question, top_k=20)
-    bm25_results = bm25_search(question, top_k=20)
+def _hybrid_candidates(question, candidate_count=20):
+    faiss_results = retrieve(question, top_k=candidate_count)
+    bm25_results = bm25_search(question, top_k=candidate_count)
 
     fused = {}
     for rank, chunk in enumerate(faiss_results, start=1):
@@ -156,7 +156,7 @@ def _hybrid_candidates(question):
         key=lambda chunk: chunk["rrf_score"],
         reverse=True,
     )
-    return candidates[:20]
+    return candidates[:candidate_count]
 
 
 def _get_page_text_by_reference():
@@ -173,9 +173,9 @@ def _get_page_text_by_reference():
     return _page_text_by_reference
 
 
-def retrieve_pages(question, top_k=5):
-    candidates = _hybrid_candidates(question)
-    reranked_chunks = rerank(question, candidates, top_k=20)
+def retrieve_pages(question, top_k=5, candidates=20):
+    fused_candidates = _hybrid_candidates(question, candidate_count=candidates)
+    reranked_chunks = rerank(question, fused_candidates, top_k=candidates)
     page_text = _get_page_text_by_reference()
 
     page_results = []

@@ -138,11 +138,16 @@ def _validate_dataset():
     return dataset
 
 
-def evaluate(retrieve_fn, top_k=5):
+def evaluate(retrieve_fn, top_k=5, candidates=None):
     dataset = _validate_dataset()
 
+    def retrieve(question):
+        if candidates is None:
+            return retrieve_fn(question, top_k=top_k)
+        return retrieve_fn(question, top_k=top_k, candidates=candidates)
+
     # Warm the retriever and embedding/reranker caches before timing.
-    retrieve_fn(dataset[0]["question"], top_k=top_k)
+    retrieve(dataset[0]["question"])
 
     hit_at_1 = 0
     hit_at_5 = 0
@@ -157,7 +162,7 @@ def evaluate(retrieve_fn, top_k=5):
         }
 
         started_at = time.perf_counter()
-        results = retrieve_fn(entry["question"], top_k=top_k)
+        results = retrieve(entry["question"])
         elapsed_times.append(time.perf_counter() - started_at)
 
         matched_rank = None
@@ -237,6 +242,7 @@ def _rebuild_summary():
         "Description",
         "Git Commit",
         "Questions",
+        "Candidates",
         "Hit@1",
         "Hit@5",
         "MRR",
@@ -258,6 +264,7 @@ def _rebuild_summary():
             run.get("description", ""),
             run.get("git_commit", ""),
             run.get("num_questions", metrics.get("num_questions", "")),
+            run.get("candidates", ""),
             metrics.get("hit_at_1", ""),
             metrics.get("hit_at_5", ""),
             metrics.get("mrr", ""),
@@ -279,7 +286,7 @@ def _rebuild_summary():
     SUMMARY_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def save_result(metrics, description):
+def save_result(metrics, description, reranker_model, candidates):
     if not isinstance(metrics, dict):
         raise ValueError("Invalid metrics: expected a dictionary")
 
@@ -297,6 +304,8 @@ def save_result(metrics, description):
         "description": description,
         "git_commit": _git_commit(),
         "num_questions": metrics["num_questions"],
+        "reranker_model": reranker_model,
+        "candidates": candidates,
         "metrics": metrics,
     }
     runs.append(run)
@@ -323,9 +332,30 @@ def main():
         default=None,
         help="Description to store in the evaluation results",
     )
+    parser.add_argument(
+        "--reranker",
+        default=None,
+        help="CrossEncoder reranker model to use for this run",
+    )
+    parser.add_argument(
+        "--candidates",
+        type=int,
+        default=20,
+        help="Number of fused candidates to rerank (default: 20)",
+    )
     args = parser.parse_args()
 
     try:
+        if args.candidates < 1:
+            raise ValueError("--candidates must be one or greater")
+
+        from src.config import RERANKER_MODEL
+        from src.retrieval import reranker as reranker_module
+
+        reranker_model = args.reranker or RERANKER_MODEL
+        reranker_module.RERANKER_MODEL = reranker_model
+        reranker_module._reranker_model = None
+
         if args.retriever == "reranked":
             from src.retrieval.retriever import retrieve_reranked
 
@@ -344,8 +374,17 @@ def main():
             retrieve_fn = retrieve
 
         description = args.description or args.retriever
-        metrics = evaluate(retrieve_fn, top_k=5)
-        save_result(metrics, description)
+        candidate_count = (
+            args.candidates
+            if args.retriever in ("reranked", "hybrid", "pages")
+            else None
+        )
+        metrics = evaluate(
+            retrieve_fn,
+            top_k=5,
+            candidates=candidate_count,
+        )
+        save_result(metrics, description, reranker_model, args.candidates)
     except Exception as exc:
         print(f"Evaluation failed: {exc}", file=sys.stderr)
         return 1

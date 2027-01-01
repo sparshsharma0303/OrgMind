@@ -3,6 +3,7 @@ import unicodedata
 from pathlib import Path
 import re
 import sys
+import json
 import fitz
 from llama_index.core import SimpleDirectoryReader
 
@@ -78,6 +79,51 @@ def load_pages(docs_dir):
         pages.extend(pdf_pages)
         if not pdf_had_text:
             logging.warning("PDF yielded no text on any page: %s", pdf_path.name)
+
+    supplement_path = Path(__file__).resolve().parents[2] / "data" / "page_supplements.json"
+    if supplement_path.exists():
+        try:
+            with supplement_path.open("r", encoding="utf-8") as supplement_file:
+                supplements = json.load(supplement_file)
+            if not isinstance(supplements, list):
+                raise ValueError("page_supplements.json must contain a list")
+
+            pages_by_reference = {
+                (page["doc_name"], page["page"]): page
+                for page in pages
+            }
+            for supplement in supplements:
+                if not isinstance(supplement, dict):
+                    raise ValueError("Each page supplement must be an object")
+
+                doc_name = supplement.get("doc_name")
+                page_number = supplement.get("page")
+                supplement_text = supplement.get("text")
+                if not isinstance(doc_name, str):
+                    raise ValueError("Supplement doc_name must be a string")
+                if not isinstance(page_number, int) or isinstance(page_number, bool):
+                    raise ValueError("Supplement page must be an integer")
+                if not isinstance(supplement_text, str):
+                    raise ValueError("Supplement text must be a string")
+
+                matching_page = pages_by_reference.get((doc_name, page_number))
+                if matching_page is None:
+                    raise ValueError(
+                        f"Page supplement has no matching loaded page: "
+                        f"{doc_name}, page {page_number}"
+                    )
+
+                existing_text = matching_page["text"].rstrip()
+                new_text = supplement_text.strip()
+                matching_page["text"] = (
+                    f"{existing_text}\n{new_text}"
+                    if existing_text and new_text
+                    else existing_text or new_text
+                )
+        except Exception as exc:
+            if isinstance(exc, OrgMindException):
+                raise
+            raise OrgMindException(str(exc), sys)
 
     return pages
 

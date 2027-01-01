@@ -320,5 +320,80 @@
       ],
       "num_questions": 57
     }
+  },
+  {
+    "date": "2027-01-01T03:24:49+00:00",
+    "description": "Tables added",
+    "git_commit": "f54bb31",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7543859649122807,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8383040935672514,
+      "avg_time": 2.174976145615801,
+      "p95_time": 2.444622299983166,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2027-01-01T03:32:10+00:00",
+    "description": "Tables added",
+    "git_commit": "f54bb31",
+    "num_questions": 57,
+    "metrics": {
+      "hit_at_1": 0.7543859649122807,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8391812865497077,
+      "avg_time": 1.715992677195014,
+      "p95_time": 2.7648197999806143,
+      "missed_ids": [
+        15,
+        25
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2027-01-01T04:08:23+00:00",
+    "description": "bge reranker",
+    "git_commit": "f54bb31",
+    "num_questions": 57,
+    "reranker_model": "BAAI/bge-reranker-base",
+    "metrics": {
+      "hit_at_1": 0.7894736842105263,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8698830409356726,
+      "avg_time": 10.895621207010679,
+      "p95_time": 13.990212799981236,
+      "missed_ids": [
+        6,
+        25
+      ],
+      "num_questions": 57
+    }
+  },
+  {
+    "date": "2027-01-01T05:01:12+00:00",
+    "description": "bge, 10 candidates",
+    "git_commit": "f54bb31",
+    "num_questions": 57,
+    "reranker_model": "BAAI/bge-reranker-base",
+    "candidates": 10,
+    "metrics": {
+      "hit_at_1": 0.7894736842105263,
+      "hit_at_5": 0.9649122807017544,
+      "mrr": 0.8637426900584796,
+      "avg_time": 6.509828126316343,
+      "p95_time": 7.805729700019583,
+      "missed_ids": [
+        8,
+        25
+      ],
+      "num_questions": 57
+    }
   }
 ]

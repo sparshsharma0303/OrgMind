@@ -112,7 +112,7 @@ def git_commit():
         return "unknown"
 
 
-def evaluate(dataset, retrieve_fn):
+def evaluate(dataset, retrieve_fn, candidates=None):
     cache = load_json(CACHE_PATH, {})
     if not isinstance(cache, dict):
         raise RuntimeError(
@@ -135,7 +135,10 @@ def evaluate(dataset, retrieve_fn):
         question_type = entry["type"]
         ideal_answer = entry["ideal_answer"]
 
-        results = retrieve_fn(question, top_k=5)
+        if candidates is None:
+            results = retrieve_fn(question, top_k=5)
+        else:
+            results = retrieve_fn(question, top_k=5, candidates=candidates)
         retrieval_context = [
             (
                 f"{result.get('doc_name') or ''}, "
@@ -274,7 +277,7 @@ def print_output(output):
     )
 
 
-def print_cached_failures(dataset, retrieve_fn):
+def print_cached_failures(dataset, retrieve_fn, candidates=None):
     cache = load_json(CACHE_PATH, {})
     if not isinstance(cache, dict):
         raise RuntimeError(
@@ -287,7 +290,10 @@ def print_cached_failures(dataset, retrieve_fn):
         question = entry["question"]
         ideal_answer = entry["ideal_answer"]
 
-        results = retrieve_fn(question, top_k=5)
+        if candidates is None:
+            results = retrieve_fn(question, top_k=5)
+        else:
+            results = retrieve_fn(question, top_k=5, candidates=candidates)
         retrieval_context = [
             (
                 f"{result.get('doc_name') or ''}, "
@@ -363,7 +369,13 @@ def print_cached_failures(dataset, retrieve_fn):
         print("No cached failures below 0.5.")
 
 
-def append_result(output, description, retriever_name):
+def append_result(
+    output,
+    description,
+    retriever_name,
+    reranker_model,
+    candidates,
+):
     existing = load_json(RESULTS_PATH, [])
     if not isinstance(existing, list):
         raise RuntimeError(
@@ -376,6 +388,8 @@ def append_result(output, description, retriever_name):
         "git_commit": git_commit(),
         "judge_model": JUDGE_MODEL,
         "retriever": retriever_name,
+        "reranker_model": reranker_model,
+        "candidates": candidates,
         "mean_recall": output["mean_recall"],
         "mean_precision": output["mean_precision"],
         "specific": output["specific"],
@@ -407,16 +421,36 @@ def main():
         default="hybrid",
         help="Retriever to evaluate",
     )
+    parser.add_argument(
+        "--reranker",
+        default=None,
+        help="CrossEncoder reranker model to use for this run",
+    )
+    parser.add_argument(
+        "--candidates",
+        type=int,
+        default=20,
+        help="Number of fused candidates to rerank (default: 20)",
+    )
     args = parser.parse_args()
 
     try:
         if args.limit is not None and args.limit < 0:
             raise RuntimeError("--limit must be zero or greater")
+        if args.candidates < 1:
+            raise RuntimeError("--candidates must be one or greater")
 
         dataset = load_dataset()
         selected = dataset if args.limit is None else dataset[:args.limit]
         if not selected:
             raise RuntimeError("No dataset entries to evaluate")
+
+        from src.config import RERANKER_MODEL
+        from src.retrieval import reranker as reranker_module
+
+        reranker_model = args.reranker or RERANKER_MODEL
+        reranker_module.RERANKER_MODEL = reranker_model
+        reranker_module._reranker_model = None
 
         if args.retriever == "pages":
             from src.retrieval.retriever import retrieve_pages
@@ -428,13 +462,27 @@ def main():
             retrieve_fn = retrieve_hybrid
 
         if args.show_failures:
-            print_cached_failures(selected, retrieve_fn)
+            print_cached_failures(
+                selected,
+                retrieve_fn,
+                candidates=args.candidates,
+            )
         else:
-            output = evaluate(selected, retrieve_fn)
+            output = evaluate(
+                selected,
+                retrieve_fn,
+                candidates=args.candidates,
+            )
             print_output(output)
 
         if args.limit is None and not args.show_failures:
-            append_result(output, args.description, args.retriever)
+            append_result(
+                output,
+                args.description,
+                args.retriever,
+                reranker_model,
+                args.candidates,
+            )
     except Exception as exc:
         print(f"DeepEval evaluation failed: {exc}", file=sys.stderr)
         return 1
