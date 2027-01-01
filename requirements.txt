@@ -10,6 +10,7 @@ rank-bm25
 
 # Embeddings
 sentence-transformers
+deepeval==4.3.7
 
 # LLM
 groq

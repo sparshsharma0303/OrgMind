@@ -18,5 +18,8 @@ __pycache__/
 PageIndex/
 
 docs/
+data/
 goldens/
 evaluation/golden_dataset.json
+evaluation/deepeval_cache.json
+.deepeval/
